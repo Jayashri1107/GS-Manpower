@@ -878,3 +878,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   .nav-cta { flex-direction: row; }
   .nav-cta .btn { flex: 1; }
 }
+
+/* Home hero photo: the nurse stands right of centre, so keep her in frame on every crop */
+.hero-photo .photo img.hero-img { object-position: 72% 30%; }

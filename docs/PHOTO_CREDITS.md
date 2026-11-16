@@ -15,3 +15,17 @@ in a bad light. So these photos are never captioned as "our staff" or "our clien
 
 Best long-term choice: replace these with photos of your own staff (signed model releases). The brand illustrations
 are kept in `src/assets/img/illustrations/` as a fallback. See `docs/PHOTO_PROMPTS.md` for how to swap images.
+
+## Photos added 16 Nov 2026
+
+These four images were supplied by the developer (AI-generated, showing GS Manpower uniforms and logo). They replace
+the Pexels photos where shown; the replaced Pexels files stay in the folder, unused.
+
+| File | Replaces | Used on |
+|---|---|---|
+| `hero-nurse.jpg` | `hero-care.webp` | Home hero (EN + MR) |
+| `office-team-gs.jpg` | `office-team.webp` | About (EN + MR) |
+| `corridor-housekeeping.jpg` | `ward-housekeeping.webp` | Services – housekeeping (EN + MR) |
+| `ward-bed-making.jpg` | (new spot) | Services – GDA and ward attendants (EN + MR) |
+
+Because they show people in GS uniforms, the owner should confirm she is comfortable presenting them this way.
