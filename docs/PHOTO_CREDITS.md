@@ -28,4 +28,4 @@ the Pexels photos where shown; the replaced Pexels files stay in the folder, unu
 | `corridor-housekeeping.jpg` | `ward-housekeeping.webp` | Services – housekeeping (EN + MR) |
 | `ward-bed-making.jpg` | (new spot) | Services – GDA and ward attendants (EN + MR) |
 
-Because they show people in GS uniforms, the owner should confirm she is comfortable presenting them this way.
+Because they show people in GS uniforms, the owner should confirm they are comfortable presenting them this way.
