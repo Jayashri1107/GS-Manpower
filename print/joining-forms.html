@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GS Manpower Services – Employee Joining Forms</title>
+<!--
+  Employee joining forms (7 pages, US Letter), same content and layout as the Anandi Hospital forms V6,
+  with GS Manpower Services' name, address and logo.
+  Make the PDF (Chrome, from the project folder):
+    chrome --headless=new --no-pdf-header-footer --print-to-pdf=GS-Manpower-Employee-Joining-Forms.pdf print/joining-forms.html
+-->
+<style>
+  @page { size: 612pt 792pt; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #000; line-height: 1.2;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .page { width: 612pt; height: 792pt; padding: 26pt 43pt 30pt; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* Letterhead */
+  .head { display: grid; grid-template-columns: 72pt 1fr 72pt; align-items: center; min-height: 58pt; }
+  .head .logo { width: 60pt; height: 60pt; }
+  .head .co { text-align: center; }
+  .head .name { font-weight: 700; font-size: 20pt; color: #14213D; line-height: 1.1; }
+  .head .addr { font-size: 9pt; color: #333; margin-top: 3pt; line-height: 1.3; }
+  .head .photo { width: 71pt; height: 85pt; border: 1pt solid #000; display: flex; flex-direction: column; justify-content: center;
+                 align-items: center; text-align: center; font-size: 8pt; color: #666; line-height: 1.25; justify-self: end; }
+  .head .photo small { font-size: 7.5pt; }
+  .rule { height: 2.2pt; background: #14213D; margin: 6pt -1pt 0; }
+
+  h1 { font-size: 14pt; font-weight: 700; text-align: center; margin: 14pt 0 10pt; }
+  h1.brand { color: #14213D; margin: 12pt 0 8pt; }
+
+  /* Section bar */
+  .bar { border: 0.7pt solid #7F7F7F; background: #C9CDD6; height: 21.5pt; display: flex; align-items: center; justify-content: center;
+         font-weight: 700; font-size: 11pt; margin: 6pt 0 4pt; }
+
+  /* Fill-in lines */
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .row.three { grid-template-columns: 174pt 173pt 1fr; }
+  .row.one { grid-template-columns: 1fr; }
+  .f { border-bottom: 0.7pt solid #000; height: 18pt; padding-top: 3pt; white-space: nowrap; }
+  .f.tall { height: 35pt; }
+  .note { font-style: italic; font-size: 9.5pt; color: #444; margin: 3pt 0 2pt; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th, td { border: 0.7pt solid #000; padding: 2pt 3pt; vertical-align: middle; }
+  th { background: #262626; color: #fff; font-weight: 700; font-size: 10pt; text-align: center; }
+  td.c { text-align: center; }
+  .chk td { height: 27.5pt; }
+  .jd td { height: 20.2pt; }
+  .fam td { height: 24pt; }
+  .ids td { height: 13.5pt; padding-top: 0; padding-bottom: 0; }
+  .med td { height: 18.2pt; }
+  .q td { height: 15pt; }
+  .oh td { height: 30pt; }
+  .box { font-family: "Segoe UI Symbol", "Segoe UI", sans-serif; font-size: 11pt; }
+
+  /* Signature blocks */
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20pt; margin-top: 12pt; padding-left: 2pt; }
+  .sign p { margin: 0 0 6pt; }
+  .sign b { display: block; margin-bottom: 6pt; }
+  .para { margin: 6pt 0; line-height: 1.32; }
+  .closing { text-align: center; font-weight: 700; font-size: 10pt; color: #444; margin-top: 18pt; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: CHECKLIST ============ -->
+<section class="page">
+  <div class="head">
+    <img class="logo" src="../src/assets/img/gs-mark.svg" alt="GS Manpower logo">
+    <div class="co">
+      <div class="name">GS Manpower Services</div>
+      <div class="addr">Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO),<br>Chhatrapati Sambhajinagar</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="rule"></div>
+
+  <h1>CHECKLIST OF STAFF DOCUMENTS</h1>
+  <div class="row"><div class="f">Employee Name:</div><div class="f">Employee ID:</div></div>
+  <div class="row"><div class="f">Joining Date:</div><div class="f">Department:</div></div>
+  <div class="row"><div class="f">Designation:</div><div class="f">Reporting Manager:</div></div>
+
+  <table class="chk" style="margin-top:10pt">
+    <colgroup><col style="width:43pt"><col><col style="width:119pt"></colgroup>
+    <tr><th>Sr. No.</th><th>Form Details</th><th>Status (Received / Pending<br>/ N.A.)</th></tr>
+    <tr><td class="c">1</td><td>Employment Form filled and signed by the employee</td><td></td></tr>
+    <tr><td class="c">2</td><td>Appointment Letter (signed copy)</td><td></td></tr>
+    <tr><td class="c">3</td><td>Offer Letter (signed copy)</td><td></td></tr>
+    <tr><td class="c">4</td><td>Educational documents – SSC (10th) Marksheet / School Leaving Certificate (Date of Birth proof) and highest qualification marksheets and certificates</td><td></td></tr>
+    <tr><td class="c">5</td><td>Job Description (signed by the employee)</td><td></td></tr>
+    <tr><td class="c">6</td><td>Pre-Employment Health Declaration</td><td></td></tr>
+    <tr><td class="c">7</td><td>Parent/Guardian Consent (only for female candidates)</td><td></td></tr>
+  </table>
+
+  <div class="sign" style="margin-top:22pt">
+    <div><b>Received by (HR)</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+    <div><b>Verified by</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: EMPLOYMENT FORM ============ -->
+<section class="page">
+  <div class="head">
+    <img class="logo" src="../src/assets/img/gs-mark.svg" alt="GS Manpower logo">
+    <div class="co">
+      <div class="name">GS Manpower Services</div>
+      <div class="addr">Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO),<br>Chhatrapati Sambhajinagar</div>
+    </div>
+    <div class="photo">Recent<br>Passport Size<br>Photograph<br><small>(sign across photo)</small></div>
+  </div>
+  <div class="rule"></div>
+
+  <h1 class="brand">EMPLOYMENT FORM</h1>
+  <div class="bar">PERSONAL INFORMATION</div>
+  <div class="row three"><div class="f">First Name:</div><div class="f">Middle Name:</div><div class="f">Last Name:</div></div>
+  <div class="row three"><div class="f">Designation:</div><div class="f">Department:</div><div class="f">Date of Joining:</div></div>
+  <div class="row three"><div class="f">Gender:</div><div class="f">Date of Birth:</div><div class="f">Blood Group:</div></div>
+  <div class="row one"><div class="f">Local Address:</div></div>
+  <div class="row one"><div class="f"></div></div>
+  <div class="row three"><div class="f">City:</div><div class="f">State:</div><div class="f">PIN Code:</div></div>
+  <div class="row one"><div class="f">Permanent Address:</div></div>
+  <div class="row one"><div class="f"></div></div>
+  <div class="row three"><div class="f">City:</div><div class="f">State:</div><div class="f">PIN Code:</div></div>
+  <div class="row"><div class="f">Mobile Number:</div><div class="f">Email ID (Personal):</div></div>
+  <div class="row"><div class="f">Aadhaar Number:</div><div class="f">PAN Card Number:</div></div>
+  <div class="row"><div class="f">Identification Mark:</div><div class="f">Nationality:</div></div>
+  <div class="row"><div class="f">Disability, if any (optional):</div><div class="f">Religion (optional):</div></div>
+  <div class="row"><div class="f">Marital Status:</div><div class="f">Spouse Employer:</div></div>
+  <div class="row"><div class="f">Spouse Name:</div><div class="f">Spouse Mobile:</div></div>
+
+  <div class="bar">BANK DETAILS (for salary)</div>
+  <div class="row one"><div class="f">Account Holder Name:</div></div>
+  <div class="row"><div class="f">Bank Name:</div><div class="f">Branch:</div></div>
+  <div class="row"><div class="f">Account Number:</div><div class="f">IFSC Code:</div></div>
+  <p class="note">Attach a cancelled cheque or a copy of the first page of the passbook.</p>
+
+  <div class="bar">EDUCATION INFORMATION</div>
+  <div class="row one"><div class="f">Qualification:</div></div>
+  <div class="row one"><div class="f">University / Board &amp; City:</div></div>
+  <div class="row"><div class="f">Year of Passing:</div><div class="f">% / Grade:</div></div>
+
+  <div class="bar">PREVIOUS EMPLOYMENT INFORMATION</div>
+  <div class="row"><div class="f">Designation:</div><div class="f">Department:</div></div>
+  <div class="row"><div class="f">Reporting Manager:</div><div class="f">Tenure:</div></div>
+  <div class="row"><div class="f">Company:</div><div class="f">City &amp; State:</div></div>
+  <div class="row"><div class="f">Start Date:</div><div class="f">End Date:</div></div>
+  <div class="row one"><div class="f">Reason for Leaving:</div></div>
+</section>
+
+<!-- ============ PAGE 3: EMPLOYMENT FORM (continued) ============ -->
+<section class="page" style="padding-top:34pt">
+  <div class="row"><div class="f">Initial Salary:</div><div class="f">Last Salary:</div></div>
+  <div class="row one"><div class="f">References (name and mobile, not relatives):</div></div>
+  <div class="row one"><div class="f">Remarks &amp; Notes:</div></div>
+
+  <div class="bar">FAMILY DETAILS</div>
+  <table class="fam">
+    <colgroup><col style="width:126pt"><col><col><col><col></colgroup>
+    <tr><th>Details</th><th>Mother</th><th>Father</th><th>Brother</th><th>Sister</th></tr>
+    <tr><td>Full Name</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Aadhaar Number</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Mobile Number</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Passport-size Photo (attached<br>Yes / No)</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="bar">EMERGENCY INFORMATION</div>
+  <div class="row one"><div class="f">Full Name:</div></div>
+  <div class="row one"><div class="f">Street Address:</div></div>
+  <div class="row three"><div class="f">City:</div><div class="f">State:</div><div class="f">PIN Code:</div></div>
+  <div class="row"><div class="f">Mobile:</div><div class="f">Email:</div></div>
+  <div class="row one"><div class="f">Relationship:</div></div>
+
+  <table class="ids" style="margin-top:6pt">
+    <colgroup><col style="width:199pt"><col style="width:209pt"><col><col></colgroup>
+    <tr><th>Identification Proof</th><th>Identification Number</th><th>YES</th><th>NO</th></tr>
+    <tr><td>Aadhaar Card Photocopy</td><td></td><td></td><td></td></tr>
+    <tr><td>PAN Card Photocopy</td><td></td><td></td><td></td></tr>
+    <tr><td>Voter ID Photocopy</td><td></td><td></td><td></td></tr>
+    <tr><td>Driving Licence Photocopy</td><td></td><td></td><td></td></tr>
+    <tr><td>Passport Photocopy</td><td></td><td></td><td></td></tr>
+    <tr><td>Permanent Address Proof</td><td></td><td></td><td></td></tr>
+    <tr><td>Resume</td><td></td><td></td><td></td></tr>
+    <tr><td>SSC / HSC / Degree Marksheets</td><td></td><td></td><td></td></tr>
+    <tr><td>Diploma / Degree Certificate</td><td></td><td></td><td></td></tr>
+    <tr><td>Professional Registration Certificate</td><td></td><td></td><td></td></tr>
+    <tr><td>Previous Experience Letter</td><td></td><td></td><td></td></tr>
+    <tr><td>Relieving Letter</td><td></td><td></td><td></td></tr>
+    <tr><td>Previous Salary Slips</td><td></td><td></td><td></td></tr>
+    <tr><td>Bank Passbook / Cancelled Cheque</td><td></td><td></td><td></td></tr>
+    <tr><td>Family Members' Aadhaar Card Photocopies</td><td></td><td></td><td></td></tr>
+    <tr><td>Family Members' Passport-size Photos</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="bar">DECLARATION</div>
+  <p class="para">I declare that the information given in this form is true and complete. I understand that any false information may lead to cancellation of my appointment or termination of service. I will inform the HR Department of any change in these details.</p>
+  <p class="para">I agree that the company may store and use the personal details given in these forms for my employment, salary, statutory requirements (such as PF and ESIC) and workplace safety, as per the Digital Personal Data Protection Act, 2023.</p>
+  <div class="sign" style="margin-top:6pt">
+    <div><b>Employee</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+    <div><b>Checked by HR</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4: JOB DESCRIPTION ============ -->
+<section class="page">
+  <div class="head">
+    <img class="logo" src="../src/assets/img/gs-mark.svg" alt="GS Manpower logo">
+    <div class="co">
+      <div class="name">GS Manpower Services</div>
+      <div class="addr">Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO),<br>Chhatrapati Sambhajinagar</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="rule"></div>
+
+  <h1>JOB DESCRIPTION</h1>
+  <div class="row"><div class="f">Employee Name:</div><div class="f">Employee ID:</div></div>
+  <div class="row"><div class="f">Designation:</div><div class="f">Department:</div></div>
+  <div class="row"><div class="f">Reports To:</div><div class="f">Date of Joining:</div></div>
+  <div class="row"><div class="f">Qualification Required:</div><div class="f">Experience Required:</div></div>
+  <div class="row one"><div class="f">Job Summary:</div></div>
+  <div class="row one"><div class="f"></div></div>
+
+  <table class="jd" style="margin-top:10pt">
+    <colgroup><col style="width:47pt"><col></colgroup>
+    <tr><th>Sr. No.</th><th>Duties and Responsibilities</th></tr>
+    <tr><td class="c">1</td><td></td></tr><tr><td class="c">2</td><td></td></tr><tr><td class="c">3</td><td></td></tr>
+    <tr><td class="c">4</td><td></td></tr><tr><td class="c">5</td><td></td></tr><tr><td class="c">6</td><td></td></tr>
+    <tr><td class="c">7</td><td></td></tr><tr><td class="c">8</td><td></td></tr><tr><td class="c">9</td><td></td></tr>
+    <tr><td class="c">10</td><td></td></tr><tr><td class="c">11</td><td></td></tr><tr><td class="c">12</td><td></td></tr>
+    <tr><td class="c">13</td><td></td></tr><tr><td class="c">14</td><td></td></tr><tr><td class="c">15</td><td></td></tr>
+  </table>
+
+  <div class="sign" style="grid-template-columns: 316pt 1fr; margin-top:20pt; row-gap: 18pt">
+    <div>Employee Name: ____________________________</div><div>Date: __________________</div>
+    <div>Signature: ____________________</div><div>Admin/Manager: __________________</div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5: PRE-EMPLOYMENT HEALTH DECLARATION ============ -->
+<section class="page">
+  <div class="head">
+    <img class="logo" src="../src/assets/img/gs-mark.svg" alt="GS Manpower logo">
+    <div class="co">
+      <div class="name">GS Manpower Services</div>
+      <div class="addr">Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO),<br>Chhatrapati Sambhajinagar</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="rule"></div>
+
+  <h1 style="margin:12pt 0 8pt">PRE-EMPLOYMENT HEALTH DECLARATION</h1>
+  <div class="bar">EMPLOYEE DETAILS</div>
+  <div class="row"><div class="f">Employee Name:</div><div class="f">Job Applied For:</div></div>
+  <div class="row"><div class="f">Department:</div><div class="f">Workplace Location:</div></div>
+  <div class="row"><div class="f">Appointing Manager:</div><div class="f">Employer: GS Manpower Services</div></div>
+
+  <div class="bar" style="margin-top:8pt">1. MEDICAL HISTORY</div>
+  <p class="note">Do you suffer, or have you ever suffered, from any of the following? Tick Yes or No for each.</p>
+  <table class="med">
+    <colgroup><col style="width:188pt"><col style="width:38pt"><col style="width:36pt"><col style="width:188pt"><col style="width:38pt"><col></colgroup>
+    <tr><th style="text-align:left">Condition</th><th>Yes</th><th>No</th><th style="text-align:left">Condition</th><th>Yes</th><th>No</th></tr>
+    <tr><td>Asthma or shortness of breath</td><td></td><td></td><td>Epilepsy or blackouts</td><td></td><td></td></tr>
+    <tr><td>High / low blood pressure</td><td></td><td></td><td>Stomach disorders</td><td></td><td></td></tr>
+    <tr><td>Any hearing problem</td><td></td><td></td><td>Liver disorders</td><td></td><td></td></tr>
+    <tr><td>Diabetes</td><td></td><td></td><td>Anaemia</td><td></td><td></td></tr>
+    <tr><td>Hernia</td><td></td><td></td><td>Phobia</td><td></td><td></td></tr>
+    <tr><td>Heart related problems</td><td></td><td></td><td>Drug / alcohol addiction</td><td></td><td></td></tr>
+    <tr><td>Nervous disorders</td><td></td><td></td><td>Allergies</td><td></td><td></td></tr>
+    <tr><td>Back or disc related problem</td><td></td><td></td><td>Mobility problems</td><td></td><td></td></tr>
+    <tr><td>Any visual problem</td><td></td><td></td><td>Tenosynovitis (joint problems)</td><td></td><td></td></tr>
+    <tr><td>Tuberculosis (TB)</td><td></td><td></td><td>Skin disease</td><td></td><td></td></tr>
+    <tr><td>Hepatitis B / Hepatitis C</td><td></td><td></td><td>Thyroid disorder</td><td></td><td></td></tr>
+  </table>
+  <div class="row one"><div class="f">If Yes to any, please give details:</div></div>
+  <div class="row one"><div class="f"></div></div>
+
+  <div class="bar" style="margin-top:8pt">2. FITNESS FOR WORK</div>
+  <table class="q">
+    <colgroup><col style="width:41pt"><col><col style="width:38pt"><col style="width:36pt"></colgroup>
+    <tr><th>Sr. No.</th><th>Question</th><th>Yes</th><th>No</th></tr>
+    <tr><td class="c">1</td><td>Any physical or mental condition that might affect your ability to do, or be made worse by doing, the job you have applied for?</td><td></td><td></td></tr>
+    <tr><td class="c">2</td><td>Any physical or mental health condition that might affect your safety or the safety of others at work?</td><td></td><td></td></tr>
+    <tr><td class="c">3</td><td>Any disability (as defined by the Rights of Persons with Disabilities Act, 2016)?</td><td></td><td></td></tr>
+    <tr><td class="c">4</td><td>Do you need any changes made to your workplace, workplace equipment or working practices?</td><td></td><td></td></tr>
+    <tr><td class="c">5</td><td>Have you ever retired or had your work contract ended due to ill health?</td><td></td><td></td></tr>
+    <tr><td class="c">6</td><td>Have you ever applied for or received compensation for a workplace injury or illness?</td><td></td><td></td></tr>
+    <tr><td class="c">7</td><td>Any other condition or health problem that the HR Department / Medical Officer should know about, or that you want advice about?</td><td></td><td></td></tr>
+  </table>
+</section>
+
+<!-- ============ PAGE 6: HEALTH DECLARATION (continued) ============ -->
+<section class="page" style="padding-top:34pt">
+  <div class="bar" style="margin-top:0">3. OTHER HEALTH DETAILS</div>
+  <table class="oh">
+    <colgroup><col style="width:41pt"><col style="width:262pt"><col></colgroup>
+    <tr><th>Sr. No.</th><th>Question</th><th>Answer</th></tr>
+    <tr><td class="c">1</td><td>Do you wear spectacles or contact lenses?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No<br>Reason (e.g. short sight, reading): ____________</td></tr>
+    <tr><td class="c">2</td><td>Are you currently taking any prescribed medicine?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No<br>Name, dose (mg) and how often: ____________</td></tr>
+    <tr><td class="c">3</td><td>Do you have a Disability Certificate (UDID)?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No</td></tr>
+    <tr><td class="c">4</td><td>Any illness, hospitalisation, etc. that may affect your ability to work in the hospital?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No<br>Details: ______________________</td></tr>
+    <tr><td class="c">5</td><td>You may be screened for alcohol and/or drugs before joining or on a random basis. Do you object to this?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No</td></tr>
+    <tr><td class="c">6</td><td>Are you currently under any medical follow-up (e.g. radiation exposure, TB treatment, back problems)?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No<br>Details: ______________________</td></tr>
+    <tr><td class="c">7</td><td>Have you been vaccinated against Hepatitis B?</td><td><span class="box">☐</span> Yes &nbsp; <span class="box">☐</span> No<br>Dose dates: 1) ________ 2) ________ 3) ________</td></tr>
+  </table>
+
+  <div class="bar" style="margin-top:8pt">4. RETURNING TO WORK (fill only if you are returning after a medical absence)</div>
+  <table class="q">
+    <colgroup><col style="width:41pt"><col><col style="width:38pt"><col style="width:36pt"></colgroup>
+    <tr><th>Sr. No.</th><th>Question</th><th>Yes</th><th>No</th></tr>
+    <tr><td class="c">1</td><td>Is this form for a return to work, following an absence certified by a doctor?</td><td></td><td></td></tr>
+    <tr><td class="c">2</td><td>Have you obtained a certificate from your doctor stating you are fit to return to work?</td><td></td><td></td></tr>
+    <tr><td class="c">3</td><td>Are there any restrictions to the work you are able to do? (If yes, give details below)</td><td></td><td></td></tr>
+  </table>
+  <div class="row one"><div class="f">Details:</div></div>
+
+  <div class="bar" style="margin-top:8pt">DECLARATION</div>
+  <p class="para">I declare that all the information given in this form is correct. If any of my circumstances change in regard to any of the questions on this form, I will immediately inform my Reporting Manager and the Human Resources Department of the company.</p>
+  <div class="sign">
+    <div><b>Employee</b><p>Full Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+    <div><b>Checked by HR / Medical Officer</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 7: PARENT/GUARDIAN CONSENT ============ -->
+<section class="page">
+  <div class="head">
+    <img class="logo" src="../src/assets/img/gs-mark.svg" alt="GS Manpower logo">
+    <div class="co">
+      <div class="name">GS Manpower Services</div>
+      <div class="addr">Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO),<br>Chhatrapati Sambhajinagar</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="rule"></div>
+
+  <h1 style="margin:12pt 0 6pt">PARENT/GUARDIAN CONSENT FORM</h1>
+  <p class="note" style="margin-top:0">To be submitted by candidates below 18 years of age, with a copy of proof of age (Birth Certificate / School Leaving Certificate).</p>
+
+  <div class="bar">CANDIDATE / WORKER INFORMATION</div>
+  <div class="row one"><div class="f">Name:</div></div>
+  <div class="row one"><div class="f">Address:</div></div>
+  <div class="row one"><div class="f"></div></div>
+  <div class="row three"><div class="f">City:</div><div class="f">State:</div><div class="f">PIN Code:</div></div>
+  <div class="row"><div class="f">Mobile:</div><div class="f">Date of Birth:</div></div>
+  <div class="row"><div class="f">Parent/Guardian's Name:</div><div class="f">Relationship:</div></div>
+  <div class="row one"><div class="f">Parent/Guardian's Mobile:</div></div>
+  <div class="row one"><div class="f">Parent/Guardian's Mailing Address (if different from above):</div></div>
+  <div class="row one"><div class="f"></div></div>
+
+  <div class="bar" style="margin-top:8pt">EMPLOYER INFORMATION</div>
+  <p class="para" style="margin:8pt 0"><b>Business Name:</b> GS Manpower Services</p>
+  <p class="para" style="margin:8pt 0"><b>Address:</b> Plot No. 3, Pundlik Nagar Road (Sector-3, Sector N-4, CIDCO), Chhatrapati Sambhajinagar</p>
+
+  <div class="bar">CONSENT</div>
+  <p class="para" style="line-height:1.62">I, ______________________________, confirm that I am the parent/guardian of ______________________________. This is my written consent for ______________________________ to be employed by GS Manpower Services. I certify that the information given here is true and correct to the best of my knowledge and belief. I can withdraw this consent at any time by informing the company in writing.</p>
+
+  <div class="bar">DECLARATION</div>
+  <p class="para" style="line-height:1.62">I hereby declare that my daughter/son ______________________________ has completed ______ years of age on ________________ (date) and is eligible for employment as per Government of India rules. Proof of age has been submitted in the form of ______________________________.</p>
+
+  <div class="sign" style="grid-template-columns: 290pt 1fr; margin-top:4pt">
+    <div><b>Parent/Guardian</b><p>Printed Name: ____________________________</p><p>Signature: ____________________________</p><p>Date (dd/mm/yyyy): ____________________________</p></div>
+    <div><b>Received by (HR)</b><p>Name: ____________________________</p><p>Signature: ____________________________</p><p>Date: ____________________________</p></div>
+  </div>
+
+  <p class="closing">Employers must keep this written consent as part of the employment records.<br>Parents/guardians should also keep a copy in their records.</p>
+</section>
+
+</body>
+</html>
