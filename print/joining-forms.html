@@ -19,8 +19,11 @@
   .page:last-child { page-break-after: auto; break-after: auto; }
 
   /* Letterhead */
-  .head { display: grid; grid-template-columns: 72pt 1fr 72pt; align-items: center; min-height: 58pt; }
-  .head .logo { width: 60pt; height: 60pt; }
+  /* Logo sits right beside the name and address; the pair is centred on the page */
+  .head { display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; min-height: 58pt; }
+  .head .logo { grid-column: 2; width: 54pt; height: 54pt; margin-right: 12pt; }
+  .head .co { grid-column: 3; }
+  .head > :last-child { grid-column: 4; }
   .head .co { text-align: center; }
   .head .name { font-weight: 700; font-size: 20pt; color: #14213D; line-height: 1.1; }
   .head .addr { font-size: 9pt; color: #333; margin-top: 3pt; line-height: 1.3; }
