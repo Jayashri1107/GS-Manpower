@@ -279,6 +279,13 @@ function createApp(cfg, { build } = {}) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(req, res, 405, 'Method not allowed');
       if (p === '/admin' || p === '/admin/') return serveFile(req, res, ADMIN, '/index.html', { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
       if (p.startsWith('/admin/')) return serveFile(req, res, ADMIN, p.slice('/admin'.length), { 'X-Robots-Tag': 'noindex' });
+
+      // Clean page addresses: /about.html → /about, /index.html → /, /mr → /mr/ (old links and bookmarks keep working).
+      // Built from the still-encoded pathname, with leading slashes collapsed, so it can never point to another site.
+      if (p === '/mr' || p.endsWith('.html')) {
+        const clean = p === '/mr' ? '/mr/' : url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+        return send(req, res, 301, '', { Location: clean.replace(/^[/\\]+/, '/') + url.search, 'Cache-Control': 'public, max-age=3600' });
+      }
       return serveFile(req, res, SITE, p);
     } catch (e) {
       console.error(e);

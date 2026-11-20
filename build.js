@@ -80,7 +80,14 @@ function build() {
     return fs.existsSync(p) ? fs.readdirSync(p).filter((f) => f.endsWith('.html')) : [];
   };
   const available = { en: pagesOf(''), mr: pagesOf('mr') };
-  const urlFor = (lang, file) => `${config.baseUrl}/${lang === 'en' ? '' : 'mr/'}${file === 'index.html' ? '' : file}`;
+  // Pages are addressed without ".html" (/about, /mr/careers); the server redirects the old .html addresses.
+  const cleanName = (file) => (file === 'index.html' ? '' : file.replace(/\.html$/, ''));
+  const urlFor = (lang, file) => `${config.baseUrl}/${lang === 'en' ? '' : 'mr/'}${cleanName(file)}`;
+  // Internal links: "about.html#x" → "about#x", "index.html" → "./", "../index.html" → "../", "/mr/careers.html" → "/mr/careers".
+  const cleanLinks = (html) => html.replace(/href="(?![a-z][a-z0-9+.-]*:|\/\/)([^"#?]*?)\.html([#?][^"]*)?"/gi, (m, p, rest = '') => {
+    const target = /(^|\/)index$/.test(p) ? p.replace(/index$/, '') || './' : p;
+    return `href="${target}${rest}"`;
+  });
   const sitemap = [];
 
   for (const L of languages) {
@@ -130,6 +137,7 @@ function build() {
       });
       html = html.replace(new RegExp(`data-page="${meta.slug}"`, 'g'), `data-page="${meta.slug}" aria-current="page"`);
       if (L.dir) html = html.replace(/(src|href)="assets\//g, '$1="../assets/');
+      html = cleanLinks(html);
 
       const leftover = html.match(/{{[^}]*}}/);
       if (leftover) throw new Error(`${L.dir}/${file}: unfilled placeholder ${leftover[0]}`);
@@ -143,7 +151,7 @@ function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     sitemap.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
   fs.writeFileSync(path.join(OUT, 'robots.txt'),
-    `User-agent: *\nAllow: /\nDisallow: /components.html\nDisallow: /admin\nDisallow: /api/\nSitemap: ${config.baseUrl}/sitemap.xml\n`);
+    `User-agent: *\nAllow: /\nDisallow: /components\nDisallow: /admin\nDisallow: /api/\nSitemap: ${config.baseUrl}/sitemap.xml\n`);
 
   swapIn(OUT);
   return sitemap.length;

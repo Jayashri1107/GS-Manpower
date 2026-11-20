@@ -225,3 +225,31 @@ test('a password changed in .env works without restarting the server', async () 
   assert.strictEqual((await tryLogin('second-password-2')).status, 200);
   s.close();
 });
+
+test('pages open without .html and old .html addresses redirect there', async () => {
+  const page = await fetch(base + '/about');
+  assert.strictEqual(page.status, 200);
+  assert.match(page.headers.get('content-type'), /text\/html/);
+  const where = async (p) => {
+    const r = await fetch(base + p, { redirect: 'manual' });
+    return [r.status, r.headers.get('location')];
+  };
+  assert.deepStrictEqual(await where('/about.html'), [301, '/about']);
+  assert.deepStrictEqual(await where('/careers.html?ref=post'), [301, '/careers?ref=post']);
+  assert.deepStrictEqual(await where('/index.html'), [301, '/']);
+  assert.deepStrictEqual(await where('/mr/index.html'), [301, '/mr/']);
+  assert.deepStrictEqual(await where('/mr/about.html'), [301, '/mr/about']);
+  assert.deepStrictEqual(await where('/mr'), [301, '/mr/']);
+  assert.strictEqual((await fetch(base + '/mr/careers')).status, 200);
+});
+
+test('the .html redirect never points to another site', async () => {
+  const { port } = server.address();
+  const raw = (p) => new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port, path: p }, (r) => { r.resume(); resolve(r.headers.location); }).on('error', reject);
+  });
+  for (const p of ['//evil.example/x.html', '/%2F%2Fevil.example/x.html', '/\\evil.example/x.html', '/\\/evil.example/x.html']) {
+    const loc = await raw(p);
+    assert.ok(!loc || /^\/(?![/\\])/.test(loc), `${p} -> ${loc}`);
+  }
+});
