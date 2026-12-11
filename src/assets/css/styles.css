@@ -881,3 +881,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 
 /* Home hero photo: the nurse stands right of centre, so keep her in frame on every crop */
 .hero-photo .photo img.hero-img { object-position: 72% 30%; }
+
+/* ---------- Blog ---------- */
+.prose ol { padding-left: 1.5rem; margin-bottom: var(--space-4); list-style: decimal; }
+.prose ol li { padding-left: var(--space-1, 0.25rem); }
+.prose a:not(.link-arrow) { color: var(--color-navy); text-decoration: underline; text-underline-offset: 2px; }
+.prose .lead { margin-bottom: var(--space-5); }
+.blog-card h2 { font-size: var(--text-xl); margin: var(--space-4) 0 var(--space-3); }
+.blog-meta { font-size: var(--text-sm); font-weight: 600; margin: var(--space-4) 0 0; }
+.blog-back { margin-top: var(--space-7); }
