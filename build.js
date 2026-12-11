@@ -126,6 +126,7 @@ function build() {
       html = applyConditionals(html);
       const { features, ...settings } = config;
       html = fillVars(html, settings, {
+        ogImage: 'assets/img/og-image.png',
         ...meta,
         canonical,
         htmlLang: L.htmlLang,

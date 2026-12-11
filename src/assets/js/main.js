@@ -263,8 +263,15 @@
     });
   }
 
+  // Blog table of contents: open beside the article on wide screens, folded on phones.
+  function initToc() {
+    var wide = window.matchMedia && window.matchMedia('(min-width: 1024px)').matches;
+    document.querySelectorAll('[data-toc]').forEach(function (d) { if (wide) d.open = true; });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initNav();
+    initToc();
     initForms();
     initConsent();
     initWhatsApp();

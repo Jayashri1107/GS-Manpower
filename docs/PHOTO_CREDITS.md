@@ -29,3 +29,13 @@ the Pexels photos where shown; the replaced Pexels files stay in the folder, unu
 | `ward-bed-making.jpg` | (new spot) | Services – GDA and ward attendants (EN + MR) |
 
 Because they show people in GS uniforms, the owner should confirm they are comfortable presenting them this way.
+
+## Blog photos (11 Dec 2026)
+
+Two of the Pexels photos above, no longer used elsewhere, illustrate the blog (cards on `/blog`, article cover and
+WhatsApp/Facebook share image):
+
+| File | Used on |
+|---|---|
+| `industrial-line.webp` | Blog – manpower staffing services guide |
+| `hero-care.webp` | Blog – healthcare staffing agency guide |
