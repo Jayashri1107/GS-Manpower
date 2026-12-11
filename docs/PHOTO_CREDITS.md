@@ -37,5 +37,8 @@ WhatsApp/Facebook share image):
 
 | File | Used on |
 |---|---|
-| `industrial-line.webp` | Blog – manpower staffing services guide |
 | `hero-care.webp` | Blog – healthcare staffing agency guide |
+
+`blog-staffing-team.webp` (supplied by the developer 11 Dec 2026, AI-generated, shows the GS Manpower logo) replaces
+`industrial-line.webp` on the manpower staffing services guide (blog card, cover and share image). As with the other
+supplied images, the owner should confirm she is comfortable presenting it this way.
