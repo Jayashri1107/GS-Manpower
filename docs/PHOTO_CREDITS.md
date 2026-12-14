@@ -42,3 +42,6 @@ WhatsApp/Facebook share image):
 `blog-staffing-team.webp` (supplied by the developer 11 Dec 2026, AI-generated, shows the GS Manpower logo) replaces
 `industrial-line.webp` on the manpower staffing services guide (blog card, cover and share image). As with the other
 supplied images, the owner should confirm she is comfortable presenting it this way.
+
+`blog-trained-nurses.webp` (supplied by the developer 14 Dec 2026, AI-generated, shows the GS Manpower logo) is used on
+the "Importance of Trained Nurses in Hospital Management" article (blog card, cover and share image). Owner to confirm.
