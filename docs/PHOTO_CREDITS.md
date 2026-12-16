@@ -45,3 +45,6 @@ supplied images, the owner should confirm she is comfortable presenting it this 
 
 `blog-trained-nurses.webp` (supplied by the developer 14 Dec 2026, AI-generated, shows the GS Manpower logo) is used on
 the "Importance of Trained Nurses in Hospital Management" article (blog card, cover and share image). Owner to confirm.
+
+`blog-gda-patient-care.webp` (supplied by the developer 16 Dec 2026, AI-generated, shows the GS Manpower logo) is used on
+the "Role of General Duty Assistants (GDA) in Patient Care" article (blog card, cover and share image). Owner to confirm.
