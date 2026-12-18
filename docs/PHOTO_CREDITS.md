@@ -48,3 +48,6 @@ the "Importance of Trained Nurses in Hospital Management" article (blog card, co
 
 `blog-gda-patient-care.webp` (supplied by the developer 16 Dec 2026, AI-generated, shows the GS Manpower logo) is used on
 the "Role of General Duty Assistants (GDA) in Patient Care" article (blog card, cover and share image). Owner to confirm.
+
+`blog-hospital-housekeeping.webp` (supplied by the developer 18 Dec 2026, AI-generated, shows the GS Manpower logo) is
+used on the "Hospital Housekeeping: Importance of Hygiene and Safety" article (blog card, cover and share image). Owner to confirm.
